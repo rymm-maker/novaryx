@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVARYX — Intelligence. Automated.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#080708',
+            surface: '#110E10',
+            burgundy: '#5B1124',
+            burgundyGlow: '#8A1C38',
+            champagne: '#E5C697',
+            champagneDim: '#B89B6E',
+            ivory: '#F5F2EB',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #080708;
+      color: #F5F2EB;
+      overflow-x: hidden;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F5F2EB 0%, #E5C697 50%, #B89B6E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: linear-gradient(160deg, rgba(24, 18, 21, 0.85) 0%, rgba(12, 10, 11, 0.92) 100%);
+      border: 1px solid rgba(229, 198, 151, 0.16);
+      backdrop-filter: blur(12px);
+      transition: all 0.35s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(229, 198, 151, 0.45);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px -15px rgba(91, 17, 36, 0.45);
+    }
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(91, 17, 36, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(229, 198, 151, 0.08) 0%, transparent 45%);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-burgundy selection:text-ivory">
+  <div class="ambient-glow"></div>
+
+  <!-- Navigation -->
+  <header class="relative z-20 border-b border-champagne/10 bg-obsidian/80 backdrop-blur-md sticky top-0">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-champagne shadow-[0_0_12px_#E5C697]"></span>
+        <span class="font-display text-xl tracking-[0.22em] font-bold text-ivory">NOVARYX</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-ivory/75">
+        <a href="#vision" class="hover:text-champagne transition" data-fr="La Vision" data-en="The Vision">La Vision</a>
+        <a href="#pillars" class="hover:text-champagne transition" data-fr="4 Piliers" data-en="4 Pillars">4 Piliers</a>
+        <a href="#lab" class="hover:text-champagne transition" data-fr="Le Labo IA" data-en="AI Lab">Le Labo IA</a>
+        <a href="#founder" class="hover:text-champagne transition" data-fr="La Fondatrice" data-en="The Founder">La Fondatrice</a>
+        <a href="#roadmap" class="hover:text-champagne transition" data-fr="En construction" data-en="Building">En construction</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="langToggle" class="px-3.5 py-1.5 rounded-full border border-champagne/30 text-xs font-semibold tracking-wider text-champagne hover:bg-champagne hover:text-obsidian transition">
+          EN / FR
+        </button>
+        <a href="#watch" class="px-4 py-1.5 rounded-full bg-burgundy hover:bg-burgundyGlow text-ivory text-xs font-semibold tracking-wider uppercase transition" data-fr="Rejoindre la veille" data-en="Join Watchlist">
+          Rejoindre la veille
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- Hero -->
+    <section class="max-w-5xl mx-auto px-6 pt-20 pb-24 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-champagne/25 bg-surface/80 text-xs tracking-[0.2em] uppercase text-champagne mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-champagne animate-pulse"></span>
+        <span data-fr="Phase de pré-lancement • Construit depuis la France" data-en="Pre-Launch Phase • Built from France">Phase de pré-lancement • Construit depuis la France</span>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-wider leading-tight mb-6">
+        <span class="gold-gradient-text">INTELLIGENCE.</span><br />
+        <span class="text-ivory">AUTOMATED.</span>
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-base sm:text-lg text-ivory/75 leading-relaxed mb-10"
+         data-fr="Le futur est personnel. NOVARYX construit pas à pas un écosystème d'intelligence et d'automatisation conçu pour clarifier le quotidien, relier les idées et amplifier le potentiel humain — sans complexité inutile."
+         data-en="The future is personal. NOVARYX is building step by step an ecosystem of intelligence and automation designed to clarify daily life, connect ideas, and amplify human potential—without unnecessary complexity.">
+        Le futur est personnel. NOVARYX construit pas à pas un écosystème d'intelligence et d'automatisation conçu pour clarifier le quotidien, relier les idées et amplifier le potentiel humain — sans complexité inutile.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#lab" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-champagne text-obsidian font-semibold text-sm tracking-wide hover:bg-ivory transition"
+           data-fr="Explorer les ressources gratuites" data-en="Explore Free Resources">
+          Explorer les ressources gratuites
+        </a>
+        <a href="#founder" class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-champagne/35 text-ivory font-medium text-sm tracking-wide hover:border-champagne transition"
+           data-fr="Découvrir la fondatrice" data-en="Meet the Founder">
+          Découvrir la fondatrice
+        </a>
+      </div>
+    </section>
+
+    <!-- 4 Pillars -->
+    <section id="pillars" class="max-w-6xl mx-auto px-6 py-20 border-t border-champagne/10">
+      <div class="text-center mb-14">
+        <p class="text-xs tracking-[0.25em] uppercase text-champagne mb-3" data-fr="Architecture" data-en="Architecture">Architecture</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory" data-fr="Les 4 Piliers NOVARYX" data-en="The 4 NOVARYX Pillars">Les 4 Piliers NOVARYX</h2>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="glass-card rounded-2xl p-6">
+          <span class="text-xs font-mono text-champagne">01</span>
+          <h3 class="font-display text-xl font-bold text-ivory mt-2 mb-3">LEARN</h3>
+          <p class="text-sm text-ivory/70 leading-relaxed"
+             data-fr="Comprendre les systèmes intelligents et l'IA avec clarté, sans jargon inutile."
+             data-en="Understand intelligent systems and AI with clarity, without unnecessary jargon.">
+            Comprendre les systèmes intelligents et l'IA avec clarté, sans jargon inutile.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <span class="text-xs font-mono text-champagne">02</span>
+          <h3 class="font-display text-xl font-bold text-ivory mt-2 mb-3">CREATE</h3>
+          <p class="text-sm text-ivory/70 leading-relaxed"
+             data-fr="Transformer des idées dispersées en projets structurés et concrets."
+             data-en="Turn scattered ideas into structured, tangible projects.">
+            Transformer des idées dispersées en projets structurés et concrets.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <span class="text-xs font-mono text-champagne">03</span>
+          <h3 class="font-display text-xl font-bold text-ivory mt-2 mb-3">EVOLVE</h3>
+          <p class="text-sm text-ivory/70 leading-relaxed"
+             data-fr="Automatiser les tâches répétitives pour libérer du temps et de l'énergie mentale."
+             data-en="Automate repetitive tasks to free up time and mental energy.">
+            Automatiser les tâches répétitives pour libérer du temps et de l'énergie mentale.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <span class="text-xs font-mono text-champagne">04</span>
+          <h3 class="font-display text-xl font-bold text-ivory mt-2 mb-3">DISCOVER</h3>
+          <p class="text-sm text-ivory/70 leading-relaxed"
+             data-fr="Explorer de nouvelles méthodes de travail et repousser ses propres limites."
+             data-en="Explore new ways of working and push past your own limits.">
+            Explorer de nouvelles méthodes de travail et repousser ses propres limites.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Lab (Value for visitors) -->
+    <section id="lab" class="max-w-6xl mx-auto px-6 py-20 border-t border-champagne/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <p class="text-xs tracking-[0.25em] uppercase text-champagne mb-2" data-fr="Repartez enrichi" data-en="Leave Enriched">Repartez enrichi</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory" data-fr="Le Labo NOVARYX — Fiches & Prompts" data-en="NOVARYX Lab — Frameworks & Prompts">Le Labo NOVARYX — Fiches & Prompts</h2>
+        </div>
+        <p class="text-sm text-ivory/65 max-w-md"
+           data-fr="Cliquez pour copier une structure prête à l'emploi et gagner en clarté dès aujourd'hui."
+           data-en="Click to copy a ready-to-use framework and gain clarity today.">
+          Cliquez pour copier une structure prête à l'emploi et gagner en clarté dès aujourd'hui.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded text-[11px] bg-burgundy/60 text-champagne mb-4">CLARITY</span>
+            <h3 class="text-lg font-semibold text-ivory mb-2" data-fr="Structurer une idée floue en plan d'action" data-en="Turn a Vague Idea into an Action Plan">Structurer une idée floue en plan d'action</h3>
+            <p class="text-xs text-ivory/65 leading-relaxed mb-4"
+               data-fr="Un cadre en 3 étapes pour passer d'une intuition à une feuille de route concrète sans s'éparpiller."
+               data-en="A 3-step framework to go from intuition to a concrete roadmap without scattering your focus.">
+              Un cadre en 3 étapes pour passer d'une intuition à une feuille de route concrète sans s'éparpiller.
+            </p>
+          </div>
+          <button onclick="copyPrompt(this, 'Agis comme un architecte produit. Voici mon idée brute : [IDÉE]. Découpe-la en : 1) Problème réel résolu, 2) Version minimale testable en 7 jours, 3) Les 3 premières actions concrètes à faire aujourd’hui.')"
+                  class="w-full py-2.5 rounded-xl border border-champagne/30 text-xs font-semibold text-champagne hover:bg-champagne hover:text-obsidian transition"
+                  data-fr="Copier le prompt" data-en="Copy Prompt">
+            Copier le prompt
+          </button>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded text-[11px] bg-burgundy/60 text-champagne mb-4">AUTOMATION</span>
+            <h3 class="text-lg font-semibold text-ivory mb-2" data-fr="Audit de tâches automatisables" data-en="Automatable Tasks Audit">Audit de tâches automatisables</h3>
+            <p class="text-xs text-ivory/65 leading-relaxed mb-4"
+               data-fr="Identifiez rapidement quelles tâches répétitives de votre semaine peuvent être simplifiées."
+               data-en="Quickly identify which repetitive weekly tasks can be streamlined.">
+              Identifiez rapidement quelles tâches répétitives de votre semaine peuvent être simplifiées.
+            </p>
+          </div>
+          <button onclick="copyPrompt(this, 'Voici la liste de mes tâches répétitives de la semaine : [LISTE]. Classe-les par gain de temps potentiel et propose pour chacune une logique simple : Déclencheur -> Action -> Résultat attendu.')"
+                  class="w-full py-2.5 rounded-xl border border-champagne/30 text-xs font-semibold text-champagne hover:bg-champagne hover:text-obsidian transition"
+                  data-fr="Copier le prompt" data-en="Copy Prompt">
+            Copier le prompt
+          </button>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded text-[11px] bg-burgundy/60 text-champagne mb-4">LEARNING</span>
+            <h3 class="text-lg font-semibold text-ivory mb-2" data-fr="Apprendre un sujet complexe en 15 min" data-en="Master a Complex Topic in 15 Mins">Apprendre un sujet complexe en 15 min</h3>
+            <p class="text-xs text-ivory/65 leading-relaxed mb-4"
+               data-fr="Une méthode d'apprentissage progressif du niveau débutant jusqu'à l'application pratique."
+               data-en="A progressive learning method from beginner level to practical application.">
+              Une méthode d'apprentissage progressif du niveau débutant jusqu'à l'application pratique.
+            </p>
+          </div>
+          <button onclick="copyPrompt(this, 'Explique-moi [SUJET] en 3 niveaux : 1) Une analogie simple du quotidien, 2) Les 5 concepts clés à retenir, 3) Un exercice pratique de 10 minutes pour appliquer immédiatement.')"
+                  class="w-full py-2.5 rounded-xl border border-champagne/30 text-xs font-semibold text-champagne hover:bg-champagne hover:text-obsidian transition"
+                  data-fr="Copier le prompt" data-en="Copy Prompt">
+            Copier le prompt
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section id="founder" class="max-w-5xl mx-auto px-6 py-20 border-t border-champagne/10">
+      <div class="glass-card rounded-3xl p-8 sm:p-12 grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden border border-champagne/35 shadow-2xl aspect-[4/5] bg-obsidian">
+            <img src="./rym-meddour.jpg"
+                 alt="Rym Meddour — Fondatrice de NOVARYX"
+                 class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <p class="font-display text-lg font-bold text-ivory">Rym Meddour</p>
+              <p class="text-xs tracking-widest uppercase text-champagne" data-fr="Fondatrice • NOVARYX" data-en="Founder • NOVARYX">Fondatrice • NOVARYX</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 space-y-5">
+          <p class="text-xs tracking-[0.25em] uppercase text-champagne" data-fr="Derrière la vision" data-en="Behind the Vision">Derrière la vision</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-ivory">Rym Meddour</h2>
+          <p class="text-ivory/80 leading-relaxed text-sm sm:text-base"
+             data-fr="« J'ai créé NOVARYX avec une conviction simple : la technologie et l'intelligence artificielle ne doivent pas ajouter du bruit, mais redonner de la clarté, du temps et de l'élan à ceux qui construisent. »"
+             data-en="“I founded NOVARYX with a simple conviction: technology and artificial intelligence shouldn't add noise—they should bring clarity, time, and momentum back to those who build.”">
+            « J'ai créé NOVARYX avec une conviction simple : la technologie et l'intelligence artificielle ne doivent pas ajouter du bruit, mais redonner de la clarté, du temps et de l'élan à ceux qui construisent. »
+          </p>
+          <p class="text-ivory/65 leading-relaxed text-sm"
+             data-fr="Initié depuis la France avec une ouverture internationale, NOVARYX se développe étape par étape, en toute transparence. Chaque outil, chaque workflow et chaque ressource partagée ici fait partie d'une construction durable."
+             data-en="Initiated from France with an international outlook, NOVARYX is built step by step with full transparency. Every tool, workflow, and resource shared here is part of a lasting foundation.">
+            Initié depuis la France avec une ouverture internationale, NOVARYX se développe étape par étape, en toute transparence. Chaque outil, chaque workflow et chaque ressource partagée ici fait partie d'une construction durable.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3 text-xs text-champagne/90">
+            <span class="px-3 py-1 rounded-full border border-champagne/25 bg-obsidian/60">France → Global</span>
+            <span class="px-3 py-1 rounded-full border border-champagne/25 bg-obsidian/60">Build Smarter. Move Further.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap / In Progress -->
+    <section id="roadmap" class="max-w-5xl mx-auto px-6 py-20 border-t border-champagne/10">
+      <div class="text-center mb-12">
+        <p class="text-xs tracking-[0.25em] uppercase text-champagne mb-2" data-fr="Transparence" data-en="Transparency">Transparence</p>
+        <h2 class="font-display text-3xl font-bold text-ivory" data-fr="Ce que nous préparons" data-en="What We Are Building">Ce que nous préparons</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-lg font-bold text-ivory">NOVARYX FLOW</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-burgundy text-champagne" data-fr="En développement" data-en="In Development">En développement</span>
+          </div>
+          <p class="text-sm text-ivory/70 leading-relaxed"
+             data-fr="Notre premier environnement dédié à l'automatisation fluide des tâches numériques et à l'organisation intelligente des flux de travail."
+             data-en="Our first environment dedicated to seamless digital task automation and intelligent workflow organization.">
+            Notre premier environnement dédié à l'automatisation fluide des tâches numériques et à l'organisation intelligente des flux de travail.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-lg font-bold text-ivory" data-fr="VEILLE & ÉCOSYSTÈME" data-en="RESEARCH & ECOSYSTEM">VEILLE & ÉCOSYSTÈME</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] border border-champagne/30 text-champagne" data-fr="En cours" data-en="Ongoing">En cours</span>
+          </div>
+          <p class="text-sm text-ivory/70 leading-relaxed"
+             data-fr="Sélection de méthodes, architecture logicielle et expérimentations IA partagées au fil de l'avancement du projet."
+             data-en="Curated methods, software architecture, and AI experiments shared as the project progresses.">
+            Sélection de méthodes, architecture logicielle et expérimentations IA partagées au fil de l'avancement du projet.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Watchlist Form -->
+    <section id="watch" class="max-w-3xl mx-auto px-6 py-20 border-t border-champagne/10 text-center">
+      <div class="glass-card rounded-3xl p-8 sm:p-12">
+        <p class="text-xs tracking-[0.25em] uppercase text-champagne mb-3" data-fr="Accès anticipé" data-en="Early Access">Accès anticipé</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ivory mb-4" data-fr="Suivre l'évolution de NOVARYX" data-en="Follow the Evolution of NOVARYX">Suivre l'évolution de NOVARYX</h2>
+        <p class="text-sm text-ivory/70 mb-8"
+           data-fr="Recevez les coulisses de construction, les nouvelles fiches pratiques et l'annonce d'ouverture de NOVARYX FLOW."
+           data-en="Receive behind-the-scenes build updates, new practical frameworks, and the launch announcement for NOVARYX FLOW.">
+          Recevez les coulisses de construction, les nouvelles fiches pratiques et l'annonce d'ouverture de NOVARYX FLOW.
+        </p>
+
+        <form id="watchForm" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <input type="email" required placeholder="votre@email.com"
+                 class="flex-1 px-4 py-3 rounded-xl bg-obsidian/90 border border-champagne/25 text-sm text-ivory placeholder:text-ivory/35 focus:outline-none focus:border-champagne" />
+          <button type="submit"
+                  class="px-6 py-3 rounded-xl bg-champagne text-obsidian font-semibold text-sm hover:bg-ivory transition"
+                  data-fr="S'inscrire" data-en="Join">
+            S'inscrire
+          </button>
+        </form>
+        <p id="formMsg" class="text-xs text-champagne mt-4 hidden"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-champagne/10 py-10 text-center text-xs text-ivory/50">
+    <p class="font-display tracking-[0.2em] text-ivory/80 mb-2">NOVARYX — BUILD SMARTER. MOVE FURTHER.</p>
+    <p>© 2026 NOVARYX • Rym Meddour. All rights reserved.</p>
+  </footer>
+
+  <script>
+    let currentLang = 'fr';
+    const langToggle = document.getElementById('langToggle');
+
+    langToggle.addEventListener('click', () => {
+      currentLang = currentLang === 'fr' ? 'en' : 'fr';
+      document.querySelectorAll('[data-fr]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+    });
+
+    function copyPrompt(btn, text) {
+      navigator.clipboard.writeText(text);
+      const original = btn.textContent;
+      btn.textContent = currentLang === 'fr' ? 'Copié ✓' : 'Copied ✓';
+      setTimeout(() => { btn.textContent = original; }, 2000);
+    }
+
+    document.getElementById('watchForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('formMsg');
+      msg.textContent = currentLang === 'fr'
+        ? 'Merci ! Vous êtes inscrit(e) à la veille NOVARYX.'
+        : 'Thank you! You are now on the NOVARYX watchlist.';
+      msg.classList.remove('hidden');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
