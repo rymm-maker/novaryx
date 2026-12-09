@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVARYX — Ton deuxième cerveau, pensé à ton rythme</title>
+  <meta name="description" content="Une nouvelle façon de vivre l’IA au quotidien : plus douce, plus personnelle et sans page blanche. Découvre NOVARYX et NOVARYX FLOW." />
+  
+  <!-- Polices Google Fonts : Inter & Cormorant Garamond pour une touche éditoriale douce -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Three.js pour les scènes 3D contemplatives -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+          colors: {
+            novaryx: {
+              bg: '#0E0B0D',
+              card: 'rgba(28, 21, 25, 0.65)',
+              bordeaux: '#6B2138',
+              rose: '#C98A9B',
+              champagne: '#EFE2D3',
+              gold: '#D8B998',
+              muted: '#A6989D'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Styles contemplatifs, glassmorphism et animations lentes */
+    :root {
+      --accent-primary: #C98A9B;
+      --accent-secondary: #EFE2D3;
+      --accent-glow: rgba(107, 33, 56, 0.45);
+    }
+
+    body {
+      background-color: #0E0B0D;
+      color: #F7F2EE;
+      overflow-x: hidden;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    /* Fond lumineux ambiant très doux */
+    .ambient-halo {
+      background: radial-gradient(circle at 50% 0%, rgba(107, 33, 56, 0.28) 0%, rgba(14, 11, 13, 0) 65%);
+    }
+
+    .glass-panel {
+      background: rgba(26, 20, 24, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(239, 226, 211, 0.09);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.55);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.6s ease, box-shadow 0.8s ease;
+    }
+
+    .glass-panel:hover {
+      border-color: rgba(239, 226, 211, 0.18);
+    }
+
+    /* Révélation lente et contemplative au défilement */
+    .reveal-slow {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-slow.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animation de respiration lente pour les badges et repères */
+    @keyframes slowBreathe {
+      0%, 100% { transform: translateY(0px); opacity: 0.85; }
+      50% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    .animate-breathe {
+      animation: slowBreathe 5.5s ease-in-out infinite;
+    }
+
+    /* Transitions douces pour les contenus dynamiques */
+    .fade-swap {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .fade-swap.updating {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* Canvas 3D responsives */
+    .three-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .three-container canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    /* Barre de défilement discrète */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0E0B0D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(201, 138, 155, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-novaryx-bordeaux selection:text-novaryx-champagne">
+
+  <!-- Navigation minimaliste et flottante -->
+  <header class="fixed top-0 inset-x-0 z-50 px-4 py-4 sm:px-8 pointer-events-none">
+    <nav class="max-w-5xl mx-auto flex items-center justify-between px-5 py-3 rounded-full glass-panel pointer-events-auto">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-novaryx-bordeaux to-novaryx-champagne shadow-[0_0_12px_rgba(239,226,211,0.6)] group-hover:scale-125 transition-transform duration-500"></span>
+        <span class="font-semibold tracking-[0.2em] text-xs sm:text-sm text-novaryx-champagne">NOVARYX</span>
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-xs text-novaryx-muted">
+        <a href="#demo-rythme" data-i18n="nav_rhythm" class="hover:text-novaryx-champagne transition-colors duration-300">Accueil &amp; Rythme</a>
+        <a href="#demo-flow" data-i18n="nav_flow" class="hover:text-novaryx-champagne transition-colors duration-300">NOVARYX FLOW</a>
+        <a href="#demo-filtre" data-i18n="nav_filter" class="hover:text-novaryx-champagne transition-colors duration-300">Le Filtre</a>
+        <a href="#demo-espace" data-i18n="nav_space" class="hover:text-novaryx-champagne transition-colors duration-300">Ton Univers</a>
+        <a href="#comprendre-ia" data-i18n="nav_ai" class="hover:text-novaryx-champagne transition-colors duration-300">L'IA en douceur</a>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <!-- Sélecteur bilingue FR | EN -->
+        <div class="inline-flex items-center rounded-full bg-white/5 border border-white/10 p-0.5 text-[11px]" role="group" aria-label="Choisir la langue / Choose language">
+          <button type="button" id="lang-fr-btn" class="px-2.5 py-1 rounded-full font-medium bg-novaryx-champagne text-[#161013] transition-all duration-300">FR</button>
+          <button type="button" id="lang-en-btn" class="px-2.5 py-1 rounded-full font-medium text-novaryx-muted hover:text-novaryx-champagne transition-all duration-300">EN</button>
+        </div>
+        <a href="#communaute" data-i18n="nav_bts" class="text-xs font-medium px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 text-novaryx-champagne border border-white/10 transition-all duration-300">
+          Coulisses
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="ambient-halo">
+
+    <!-- ===================================================================== -->
+    <!-- 1. HERO / OUVERTURE CONTEMPLATIVE + SCÈNE 3D INTERACTIVE              -->
+    <!-- ===================================================================== -->
+    <section class="relative min-h-screen flex flex-col justify-center items-center pt-28 pb-16 px-5 sm:px-8 overflow-hidden">
+      <!-- Scène 3D en arrière-plan du Hero : Sphère-prisme lumineuse qui respire -->
+      <div id="hero-3d" class="three-container !absolute inset-0 z-0 opacity-85 pointer-events-auto" aria-hidden="true"></div>
+      
+      <!-- Dégradé de lisibilité -->
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0E0B0D]/30 via-transparent to-[#0E0B0D] z-0 pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-3xl mx-auto text-center space-y-7">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel text-xs tracking-wider uppercase text-novaryx-champagne/90 animate-breathe">
+          <span class="w-1.5 h-1.5 rounded-full bg-novaryx-rose"></span>
+          <span data-i18n="hero_badge">NOVARYX • Aperçu &amp; univers</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-medium tracking-tight leading-[1.08] text-novaryx-champagne">
+          <span data-i18n="hero_title_1">Ton deuxième cerveau,</span><br />
+          <span data-i18n="hero_title_2" class="italic text-novaryx-rose">pensé à ton rythme.</span>
+        </h1>
+
+        <p data-i18n="hero_sub" class="max-w-xl mx-auto text-base sm:text-lg text-[#D6C9CD] font-light leading-relaxed">
+          Une nouvelle façon de vivre l’IA au quotidien : plus douce, plus personnelle et sans page blanche. Un petit monde dans ton téléphone pour alléger ta tête, clarifier tes idées et avancer pas à pas.
+        </p>
+
+        <div class="pt-4 flex flex-col items-center gap-4">
+          <a href="#demo-rythme" class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-novaryx-bordeaux to-[#8B2E4B] text-novaryx-champagne text-sm font-medium shadow-[0_12px_35px_rgba(107,33,56,0.45)] hover:shadow-[0_16px_45px_rgba(201,138,155,0.35)] transition-all duration-500">
+            <span data-i18n="hero_cta">Explorer les démonstrations</span>
+            <svg class="w-4 h-4 group-hover:translate-y-1 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </a>
+          <span data-i18n="hero_hint" class="text-xs text-novaryx-muted/80 tracking-wide">
+            Prends ton temps • Défile doucement pour découvrir chaque facette
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. DÉMO INTERACTIVE 1 — L'ACCUEIL QUI SUIT TON RYTHME                 -->
+    <!-- ===================================================================== -->
+    <section id="demo-rythme" class="py-24 sm:py-32 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        
+        <!-- Texte explicatif -->
+        <div class="lg:col-span-5 space-y-6 reveal-slow">
+          <span data-i18n="d1_tag" class="text-xs uppercase tracking-[0.2em] text-novaryx-rose font-medium">Démonstration 01 • Présence</span>
+          <h2 data-i18n="d1_title" class="font-serif text-3xl sm:text-5xl text-novaryx-champagne leading-tight">
+            Un espace qui te connaît et t’accueille au bon moment.
+          </h2>
+          <p data-i18n="d1_desc" class="text-[#C8B9BE] font-light leading-relaxed text-sm sm:text-base">
+            Loin d’une barre de recherche froide, ton deuxième cerveau s’adapte à l’heure de la journée et à ton énergie. Tu choisis le prénom ou le surnom avec lequel il s’adresse à toi, et tu profites d’un ton bienveillant qui allège la pression.
+          </p>
+
+          <!-- Contrôles interactifs -->
+          <div class="pt-2 space-y-4">
+            <div>
+              <label for="user-nickname" data-i18n="d1_label_name" class="block text-xs text-novaryx-muted mb-2">
+                Teste avec ton prénom ou ton surnom :
+              </label>
+              <input
+                id="user-nickname"
+                type="text"
+                value="Rym"
+                maxlength="24"
+                data-i18n-placeholder="d1_placeholder_name"
+                placeholder="Entre un prénom..."
+                class="w-full sm:w-72 px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 text-novaryx-champagne text-sm focus:outline-none focus:border-novaryx-rose transition-colors"
+              />
+            </div>
+
+            <div>
+              <span data-i18n="d1_label_time" class="block text-xs text-novaryx-muted mb-2">Choisis le moment de la journée :</span>
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Moment de la journée">
+                <button type="button" data-time="morning" data-i18n="d1_btn_morning" class="time-btn px-4 py-2.5 rounded-2xl text-xs font-medium transition-all duration-300 bg-novaryx-bordeaux text-novaryx-champagne border border-novaryx-rose/40 shadow-lg">
+                  ☀️ Matin (08h15)
+                </button>
+                <button type="button" data-time="afternoon" data-i18n="d1_btn_afternoon" class="time-btn px-4 py-2.5 rounded-2xl text-xs font-medium transition-all duration-300 bg-white/5 text-novaryx-muted hover:text-novaryx-champagne border border-white/10">
+                  🌤️ Après-midi (14h30)
+                </button>
+                <button type="button" data-time="evening" data-i18n="d1_btn_evening" class="time-btn px-4 py-2.5 rounded-2xl text-xs font-medium transition-all duration-300 bg-white/5 text-novaryx-muted hover:text-novaryx-champagne border border-white/10">
+                  🌙 Soir (21h30)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aperçu mobile interactif -->
+        <div class="lg:col-span-7 flex justify-center reveal-slow">
+          <div id="phone-card-1" class="w-full max-w-md rounded-[2.25rem] p-6 sm:p-8 glass-panel relative overflow-hidden transition-all duration-700" style="background: linear-gradient(155deg, rgba(107, 33, 56, 0.32) 0%, rgba(22, 17, 20, 0.88) 100%);">
+            <!-- Halo interne dynamique -->
+            <div id="phone-glow-1" class="w-44 h-44 rounded-full bg-novaryx-rose/20 blur-3xl absolute -top-12 -right-12 pointer-events-none transition-colors duration-700"></div>
+            
+            <!-- Barre supérieure mobile simulée -->
+            <div class="flex items-center justify-between text-xs text-novaryx-muted mb-7">
+              <span id="phone-clock" class="font-medium text-novaryx-champagne/90">08:15</span>
+              <span data-i18n="d1_phone_space" class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] tracking-wider uppercase text-novaryx-champagne/80">
+                Ton espace • Nova
+              </span>
+              <span id="phone-mood-badge" class="text-[11px] text-novaryx-rose">Élan doux</span>
+            </div>
+
+            <!-- Message d'accueil dynamique -->
+            <div id="greeting-content" class="fade-swap space-y-5">
+              <p id="greeting-title" class="font-serif text-2xl sm:text-3xl text-novaryx-champagne leading-snug">
+                Bonjour Rym, belle journée à toi.
+              </p>
+              <p id="greeting-body" class="text-sm text-[#DDD0D4] font-light leading-relaxed">
+                On commence en douceur : si tu veux, je te prépare tes 3 priorités du jour ou on y va étape par étape. La moindre question, je suis là.
+              </p>
+              
+              <!-- Suggestions rapides adaptées à l'heure -->
+              <div id="greeting-pills" class="pt-3 flex flex-wrap gap-2">
+                <span class="px-3.5 py-2 rounded-2xl bg-white/5 border border-white/10 text-xs text-novaryx-champagne/90">
+                  ✨ Planifier ma journée en 3 points
+                </span>
+                <span class="px-3.5 py-2 rounded-2xl bg-white/5 border border-white/10 text-xs text-novaryx-champagne/90">
+                  ☕ Petit coup de boost calme
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. DÉMO INTERACTIVE 2 — DU VRAC À LA CLARTÉ (NOVARYX FLOW) + 3D       -->
+    <!-- ===================================================================== -->
+    <section id="demo-flow" class="py-24 sm:py-32 px-5 sm:px-8 max-w-6xl mx-auto border-t border-white/5">
+      <div class="text-center max-w-2xl mx-auto space-y-4 mb-14 reveal-slow">
+        <span data-i18n="d2_tag" class="text-xs uppercase tracking-[0.2em] text-novaryx-rose font-medium">Démonstration 02 • NOVARYX FLOW</span>
+        <h2 class="font-serif text-3xl sm:text-5xl text-novaryx-champagne leading-tight">
+          <span data-i18n="d2_title_1">Pose tes pensées en vrac.</span><br />
+          <span data-i18n="d2_title_2">Repars avec une base prête à valider.</span>
+        </h2>
+        <p data-i18n="d2_desc" class="text-[#C8B9BE] font-light text-sm sm:text-base leading-relaxed">
+          Quand la tête est pleine et que la fatigue s’installe, faire le premier pas devient difficile. <strong class="font-medium text-novaryx-champagne">NOVARYX FLOW</strong> trie, structure et prépare le terrain à ta place — toi, tu gardes le rôle léger : relire et valider.
+        </p>
+      </div>
+
+      <!-- Visualisation 3D symbolique : Particules en vrac qui s'alignent -->
+      <div class="reveal-slow mb-10 rounded-3xl glass-panel p-4 sm:p-6 relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 px-2">
+          <div class="flex items-center gap-2.5">
+            <span id="flow-3d-dot" class="w-2.5 h-2.5 rounded-full bg-novaryx-rose transition-colors duration-500"></span>
+            <span id="flow-3d-label" class="text-xs uppercase tracking-wider text-novaryx-champagne/90">
+              État actuel : Pensées dispersées en apesanteur
+            </span>
+          </div>
+          <button id="toggle-flow-btn" type="button" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-novaryx-bordeaux to-[#8B2E4B] text-novaryx-champagne text-xs font-medium shadow-lg hover:scale-[1.02] active:scale-[0.99] transition-all duration-300">
+            ✨ Activer NOVARYX FLOW (Trier &amp; Structurer)
+          </button>
+        </div>
+        <div id="flow-3d" class="three-container !h-52 sm:!h-64 rounded-2xl bg-[#0B080A]/80 border border-white/5"></div>
+      </div>
+
+      <!-- Comparatif Avant / Après interactif -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 reveal-slow">
+        <!-- Carte Avant (Le Vrac) -->
+        <div id="vrac-card" class="rounded-3xl p-6 sm:p-8 glass-panel border-white/10 transition-all duration-700">
+          <div class="flex items-center justify-between mb-4">
+            <span data-i18n="d2_before_label" class="text-xs uppercase tracking-wider text-novaryx-muted">1. Ce que tu déposes (en vrac)</span>
+            <span data-i18n="d2_before_badge" class="px-2.5 py-1 rounded-full bg-white/5 text-[11px] text-novaryx-muted">Charge mentale</span>
+          </div>
+          <div data-i18n="d2_before_quote" class="p-4 rounded-2xl bg-black/30 border border-white/5 text-sm text-[#D5C7CC] italic leading-relaxed font-light">
+            « J’ai trop de trucs à faire cette semaine, je dois réviser mon cours de droit, répondre à trois messages importants, préparer mes idées pour mon projet Instagram, et là je suis épuisée je ne sais même pas par où commencer… »
+          </div>
+          <p data-i18n="d2_before_note" class="mt-4 text-xs text-novaryx-muted">
+            Aucune consigne compliquée à rédiger : tu poses simplement ce qui te pèse.
+          </p>
+        </div>
+
+        <!-- Carte Après (La Clarté FLOW) -->
+        <div id="clarity-card" class="rounded-3xl p-6 sm:p-8 glass-panel relative overflow-hidden transition-all duration-700 opacity-75">
+          <div class="flex items-center justify-between mb-4">
+            <span data-i18n="d2_after_label" class="text-xs uppercase tracking-wider text-novaryx-rose font-medium">2. Ce que NOVARYX FLOW prépare</span>
+            <span id="flow-status-badge" class="px-2.5 py-1 rounded-full bg-novaryx-bordeaux/50 text-[11px] text-novaryx-champagne">
+              Clique sur « Activer » au-dessus
+            </span>
+          </div>
+
+          <div id="clarity-output" class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 flex items-start gap-3">
+              <span class="text-novaryx-rose font-semibold">01</span>
+              <div>
+                <p data-i18n="d2_step1_title" class="font-medium text-novaryx-champagne">Plan léger en 3 étapes</p>
+                <p data-i18n="d2_step1_desc" class="text-xs text-[#C8B9BE] mt-0.5">1. Répondre aux 3 messages (15 min) • 2. Relire 1 fiche de droit • 3. Noter 2 idées de posts sans pression.</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 flex items-start gap-3">
+              <span class="text-novaryx-rose font-semibold">02</span>
+              <div>
+                <p data-i18n="d2_step2_title" class="font-medium text-novaryx-champagne">Brouillon de réponse prêt à relire</p>
+                <p data-i18n="d2_step2_desc" class="text-xs text-[#C8B9BE] mt-0.5">« Bonjour, merci pour ton message. Je reviens vers toi demain matin avec tous les détails… »</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-novaryx-bordeaux/25 border border-novaryx-rose/30 flex items-center justify-between gap-3">
+              <div>
+                <p data-i18n="d2_step3_title" class="text-xs font-medium text-novaryx-champagne">Micro-action immédiate (5 min)</p>
+                <p data-i18n="d2_step3_desc" class="text-[11px] text-[#DFD1D6]">Envoyer juste le premier message maintenant, puis souffler.</p>
+              </div>
+              <button id="validate-flow-btn" type="button" class="shrink-0 px-3.5 py-1.5 rounded-full bg-novaryx-champagne text-[#181115] text-xs font-semibold hover:opacity-90 transition">
+                Valider ✓
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. DÉMO INTERACTIVE 3 — LE FILTRE SUR MESURE (LA JUSTE DOSE)          -->
+    <!-- ===================================================================== -->
+    <section id="demo-filtre" class="py-24 sm:py-32 px-5 sm:px-8 max-w-5xl mx-auto border-t border-white/5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <div class="lg:col-span-5 space-y-5 reveal-slow">
+          <span data-i18n="d3_tag" class="text-xs uppercase tracking-[0.2em] text-novaryx-rose font-medium">Démonstration 03 • Dosage</span>
+          <h2 data-i18n="d3_title" class="font-serif text-3xl sm:text-5xl text-novaryx-champagne leading-tight">
+            Ni trop long, ni trop vague : exactement ce dont tu as besoin.
+          </h2>
+          <p data-i18n="d3_desc" class="text-[#C8B9BE] font-light text-sm sm:text-base leading-relaxed">
+            Avec les outils classiques, on reçoit souvent un pavé interminable quand on est fatigué, ou une réponse trop floue quand on veut avancer. Ton filtre personnel ajuste la profondeur selon ton énergie du moment.
+          </p>
+
+          <!-- Sélecteur Léger vs Approfondi -->
+          <div class="inline-flex p-1.5 rounded-full glass-panel border border-white/10" role="group" aria-label="Niveau de détail">
+            <button type="button" id="mode-light-btn" data-i18n="d3_btn_light" class="px-5 py-2.5 rounded-full text-xs font-medium bg-novaryx-champagne text-[#161013] transition-all duration-300">
+              ⚡ Léger &amp; Direct
+            </button>
+            <button type="button" id="mode-deep-btn" data-i18n="d3_btn_deep" class="px-5 py-2.5 rounded-full text-xs font-medium text-novaryx-muted hover:text-novaryx-champagne transition-all duration-300">
+              🌿 Approfondi &amp; Structuré
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 reveal-slow">
+          <div class="rounded-3xl p-6 sm:p-8 glass-panel space-y-5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <span data-i18n="d3_prompt_label" class="text-[11px] uppercase tracking-wider text-novaryx-muted">Sujet demandé</span>
+                <p data-i18n="d3_prompt_text" class="text-sm font-medium text-novaryx-champagne mt-0.5">« Préparer ma présentation orale de vendredi »</p>
+              </div>
+              <span id="filter-mode-tag" class="px-3 py-1 rounded-full bg-novaryx-rose/15 text-novaryx-rose text-xs font-medium">
+                Lisible en 10 sec
+              </span>
+            </div>
+
+            <div id="filter-response-box" class="fade-swap text-sm text-[#DDD0D4] font-light leading-relaxed space-y-3">
+              <!-- Contenu injecté par défaut : Mode Léger -->
+              <p class="text-novaryx-champagne font-normal">Voici l’essentiel sans blabla pour aujourd’hui :</p>
+              <ul class="space-y-2">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-novaryx-rose">•</span>
+                  <span><strong>Accroche (30 sec) :</strong> Commence par le problème concret que tu résous.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-novaryx-rose">•</span>
+                  <span><strong>Cœur (3 min) :</strong> Présente uniquement 3 idées fortes, une par diapositive.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-novaryx-rose">•</span>
+                  <span><strong>Fin (30 sec) :</strong> Termine par une phrase simple sur la prochaine étape.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. DÉMO INTERACTIVE 4 — UN ESPACE QUE TU FAÇONNES À TON IMAGE         -->
+    <!-- ===================================================================== -->
+    <section id="demo-espace" class="py-24 sm:py-32 px-5 sm:px-8 max-w-6xl mx-auto border-t border-white/5">
+      <div class="text-center max-w-2xl mx-auto space-y-4 mb-14 reveal-slow">
+        <span data-i18n="d4_tag" class="text-xs uppercase tracking-[0.2em] text-novaryx-rose font-medium">Démonstration 04 • Personnalisation</span>
+        <h2 data-i18n="d4_title" class="font-serif text-3xl sm:text-5xl text-novaryx-champagne leading-tight">
+          Donne-lui un nom, un style et une personnalité.
+        </h2>
+        <p data-i18n="d4_desc" class="text-[#C8B9BE] font-light text-sm sm:text-base leading-relaxed">
+          Parce qu’un outil du quotidien doit être agréable à ouvrir, tu façonnes ton deuxième cerveau pour qu’il te ressemble — et qu’il retienne ton profil sans avoir à tout réexpliquer.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal-slow">
+        <!-- Panneau de réglage -->
+        <div class="lg:col-span-5 rounded-3xl p-6 sm:p-8 glass-panel flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <div>
+              <label for="brain-name-input" data-i18n="d4_label_name" class="block text-xs uppercase tracking-wider text-novaryx-muted mb-2">
+                1. Nom de ton deuxième cerveau
+              </label>
+              <div class="flex flex-wrap gap-2 mb-2.5">
+                <button type="button" data-brain="Nova" class="brain-preset px-3 py-1.5 rounded-full text-xs bg-white/10 text-novaryx-champagne border border-white/15">Nova</button>
+                <button type="button" data-brain="Écho" class="brain-preset px-3 py-1.5 rounded-full text-xs bg-white/5 text-novaryx-muted hover:text-novaryx-champagne border border-white/10">Écho</button>
+                <button type="button" data-brain="Mon Studio" class="brain-preset px-3 py-1.5 rounded-full text-xs bg-white/5 text-novaryx-muted hover:text-novaryx-champagne border border-white/10">Mon Studio</button>
+                <button type="button" data-brain="Aube" class="brain-preset px-3 py-1.5 rounded-full text-xs bg-white/5 text-novaryx-muted hover:text-novaryx-champagne border border-white/10">Aube</button>
+              </div>
+              <input
+                id="brain-name-input"
+                type="text"
+                value="Nova"
+                maxlength="22"
+                class="w-full px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 text-novaryx-champagne text-sm focus:outline-none focus:border-novaryx-rose"
+              />
+            </div>
+
+            <div>
+              <span data-i18n="d4_label_palette" class="block text-xs uppercase tracking-wider text-novaryx-muted mb-2.5">
+                2. Ambiance &amp; palette visuelle
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button type="button" data-theme="bordeaux" class="theme-btn p-3 rounded-2xl border border-novaryx-rose/50 bg-[#6B2138]/30 text-left transition-all">
+                  <span class="block w-4 h-4 rounded-full bg-gradient-to-tr from-[#6B2138] to-[#EFE2D3] mb-2"></span>
+                  <span data-i18n="pal_bordeaux_1" class="block text-xs font-medium text-novaryx-champagne">Bordeaux</span>
+                  <span data-i18n="pal_bordeaux_2" class="block text-[10px] text-novaryx-muted">&amp; Champagne</span>
+                </button>
+                <button type="button" data-theme="night" class="theme-btn p-3 rounded-2xl border border-white/10 bg-white/5 text-left transition-all">
+                  <span class="block w-4 h-4 rounded-full bg-gradient-to-tr from-[#1E3A5F] to-[#A8D5E5] mb-2"></span>
+                  <span data-i18n="pal_night_1" class="block text-xs font-medium text-novaryx-champagne">Nuit Étoilée</span>
+                  <span data-i18n="pal_night_2" class="block text-[10px] text-novaryx-muted">Calme &amp; profond</span>
+                </button>
+                <button type="button" data-theme="aurora" class="theme-btn p-3 rounded-2xl border border-white/10 bg-white/5 text-left transition-all">
+                  <span class="block w-4 h-4 rounded-full bg-gradient-to-tr from-[#3B5E4D] to-[#E6DFC5] mb-2"></span>
+                  <span data-i18n="pal_aurora_1" class="block text-xs font-medium text-novaryx-champagne">Aurore Douce</span>
+                  <span data-i18n="pal_aurora_2" class="block text-[10px] text-novaryx-muted">Sauge &amp; lumière</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div data-i18n="d4_memory_note" class="pt-4 border-t border-white/10 text-xs text-novaryx-muted leading-relaxed">
+            💡 <strong class="text-novaryx-champagne font-medium">Mémoire de profil :</strong> ton espace garde en tête ton domaine, tes préférences et ta façon de travailler pour t’éviter de tout répéter.
+          </div>
+        </div>
+
+        <!-- Aperçu 3D + Carte d'identité de l'espace personnalisé -->
+        <div id="custom-space-preview" class="lg:col-span-7 rounded-3xl p-6 sm:p-8 glass-panel relative overflow-hidden flex flex-col justify-between transition-all duration-700" style="background: linear-gradient(145deg, rgba(107, 33, 56, 0.35), rgba(16, 13, 15, 0.9));">
+          <div class="flex flex-wrap items-center justify-between gap-3 relative z-10">
+            <div>
+              <span data-i18n="d4_preview_kicker" class="text-[11px] uppercase tracking-[0.2em] text-novaryx-champagne/70">Aperçu de ton cocon personnel</span>
+              <h3 id="preview-brain-title" class="font-serif text-3xl sm:text-4xl text-novaryx-champagne mt-1">
+                Espace Nova
+              </h3>
+            </div>
+            <span id="preview-palette-tag" class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs text-novaryx-champagne">
+              Bordeaux &amp; Champagne
+            </span>
+          </div>
+
+          <!-- Objet 3D central qui change de couleur en temps réel -->
+          <div id="custom-3d" class="three-container !h-56 sm:!h-64 my-4 rounded-2xl"></div>
+
+          <!-- Fiche repère mémorisée -->
+          <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-black/30 border border-white/10">
+              <span data-i18n="d4_card1_k" class="text-novaryx-muted block mb-1">Profil mémorisé</span>
+              <span data-i18n="d4_card1_v" class="text-novaryx-champagne font-medium">Créative &amp; organisée à son rythme</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-black/30 border border-white/10">
+              <span data-i18n="d4_card2_k" class="text-novaryx-muted block mb-1">Ton préféré</span>
+              <span data-i18n="d4_card2_v" class="text-novaryx-champagne font-medium">Doux, clair, sans jargon</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-black/30 border border-white/10">
+              <span data-i18n="d4_card3_k" class="text-novaryx-muted block mb-1">Rôle</span>
+              <span data-i18n="d4_card3_v" class="text-novaryx-champagne font-medium">Prépare • Tu valides</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. SECTION PÉDAGOGIQUE — COMPRENDRE L'IA EN DOUCEUR                   -->
+    <!-- ===================================================================== -->
+    <section id="comprendre-ia" class="py-24 sm:py-32 px-5 sm:px-8 max-w-6xl mx-auto border-t border-white/5">
+      <div class="text-center max-w-2xl mx-auto space-y-4 mb-14 reveal-slow">
+        <span data-i18n="ai_tag" class="text-xs uppercase tracking-[0.2em] text-novaryx-rose font-medium">Comprendre en douceur</span>
+        <h2 data-i18n="ai_title" class="font-serif text-3xl sm:text-5xl text-novaryx-champagne leading-tight">
+          L’IA au service de l’humain : comment ça fonctionne en coulisses ?
+        </h2>
+        <p data-i18n="ai_desc" class="text-[#C8B9BE] font-light text-sm sm:text-base leading-relaxed">
+          On entend souvent parler de l’intelligence artificielle comme d’un monde complexe ou intimidant. Chez <strong class="text-novaryx-champagne font-medium">NOVARYX</strong>, nous la voyons comme un moteur utile en arrière-plan, qui devient simple et apaisant dès lors qu’il est mis à hauteur d’humain.
+        </p>
+      </div>
+
+      <!-- Scène 3D pédagogique : Noyau IA -> Fil Agent -> Prisme NOVARYX -->
+      <div class="reveal-slow mb-12 rounded-3xl glass-panel p-4 sm:p-6">
+        <div id="pedagogy-3d" class="three-container !h-56 sm:!h-72 rounded-2xl bg-[#0B080A]/80 border border-white/5"></div>
+        <div class="mt-3 flex flex-wrap justify-around gap-2 text-[11px] uppercase tracking-wider text-novaryx-muted text-center">
+          <span data-i18n="ai_node1">① Noyau IA générative</span>
+          <span>→</span>
+          <span data-i18n="ai_node2">② Agent IA structuré</span>
+          <span>→</span>
+          <span data-i18n="ai_node3" class="text-novaryx-rose font-medium">③ Filtre personnel NOVARYX</span>
+        </div>
+      </div>
+
+      <!-- Les 3 repères pédagogiques -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-slow">
+        <article class="rounded-3xl p-6 sm:p-7 glass-panel space-y-3">
+          <div class="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-novaryx-champagne font-serif text-xl">
+            01
+          </div>
+          <h3 data-i18n="ai_c1_title" class="font-serif text-2xl text-novaryx-champagne">L’IA générative</h3>
+          <p data-i18n="ai_c1_sub" class="text-xs uppercase tracking-wider text-novaryx-rose">Le moteur créatif en arrière-plan</p>
+          <p data-i18n="ai_c1_body" class="text-sm text-[#C8B9BE] font-light leading-relaxed">
+            Un modèle capable de comprendre le langage naturel, d’analyser des informations et de produire des idées ou des textes à la demande. Une base très riche, mais brute si l’on ne sait pas comment la guider.
+          </p>
+        </article>
+
+        <article class="rounded-3xl p-6 sm:p-7 glass-panel space-y-3">
+          <div class="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-novaryx-champagne font-serif text-xl">
+            02
+          </div>
+          <h3 data-i18n="ai_c2_title" class="font-serif text-2xl text-novaryx-champagne">L’agent IA</h3>
+          <p data-i18n="ai_c2_sub" class="text-xs uppercase tracking-wider text-novaryx-rose">Passer de la réponse à l’action</p>
+          <p data-i18n="ai_c2_body" class="text-sm text-[#C8B9BE] font-light leading-relaxed">
+            Contrairement à un simple moteur de recherche, un agent IA enchaîne des étapes concrètes autour d’un objectif : trier tes notes, organiser un programme ou préparer un brouillon structuré pour te faire gagner du temps.
+          </p>
+        </article>
+
+        <article class="rounded-3xl p-6 sm:p-7 glass-panel border-novaryx-rose/30 space-y-3" style="background: linear-gradient(160deg, rgba(107, 33, 56, 0.25), rgba(26, 20, 24, 0.72));">
+          <div class="w-10 h-10 rounded-2xl bg-novaryx-bordeaux/50 border border-novaryx-rose/40 flex items-center justify-center text-novaryx-champagne font-serif text-xl">
+            03
+          </div>
+          <h3 data-i18n="ai_c3_title" class="font-serif text-2xl text-novaryx-champagne">Le filtre NOVARYX</h3>
+          <p data-i18n="ai_c3_sub" class="text-xs uppercase tracking-wider text-novaryx-rose">Ton deuxième cerveau sur mesure</p>
+          <p data-i18n="ai_c3_body" class="text-sm text-[#E2D5D9] font-light leading-relaxed">
+            La couche humaine qui adapte toute cette puissance à ton profil, ton rythme et ton énergie. Il prépare le terrain, dose les informations, et te laisse toujours le dernier mot pour valider.
+          </p>
+        </article>
+      </div>
+
+      <!-- Encadré positif -->
+      <div class="mt-10 rounded-3xl p-6 sm:p-8 glass-panel border-novaryx-champagne/15 text-center max-w-3xl mx-auto reveal-slow">
+        <p data-i18n="ai_quote" class="font-serif italic text-xl sm:text-2xl text-novaryx-champagne leading-relaxed">
+          « La technologie n’est pas là pour remplacer l’humain, mais pour lui libérer de l’espace mental. Quand l’outil s’adapte à toi — et non l’inverse — le quotidien devient plus léger. »
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. PHILOSOPHIE — ACCESSIBLE ET CONSTRUIT PAS À PAS                    -->
+    <!-- ===================================================================== -->
+    <section class="py-20 sm:py-24 px-5 sm:px-8 max-w-4xl mx-auto text-center reveal-slow">
+      <span data-i18n="phil_tag" class="text-xs uppercase tracking-[0.2em] text-novaryx-rose font-medium">Notre démarche</span>
+      <h2 data-i18n="phil_title" class="font-serif text-3xl sm:text-5xl text-novaryx-champagne mt-3 mb-6 leading-tight">
+        Simple, accessible et construit pas à pas.
+      </h2>
+      <p data-i18n="phil_desc" class="text-[#C8B9BE] font-light text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+        <strong class="text-novaryx-champagne font-medium">NOVARYX</strong> est né d’une envie sincère : offrir à chacun un espace personnel apaisant et utile à petit prix, sans multiplier les abonnements complexes. Nous assemblons et façonnons le projet étape par étape en interne, et nous le ferons grandir avec vous au fil des partages et du déploiement.
+      </p>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. MOT DE LA FONDATRICE — RYM                                         -->
+    <!-- ===================================================================== -->
+    <section id="fondatrice" class="pb-24 sm:pb-32 pt-6 px-5 sm:px-8 max-w-4xl mx-auto reveal-slow">
+      <div class="rounded-[2rem] p-7 sm:p-10 glass-panel border-novaryx-rose/25 relative overflow-hidden" style="background: linear-gradient(145deg, rgba(107, 33, 56, 0.24) 0%, rgba(22, 17, 20, 0.86) 100%);">
+        <div class="w-48 h-48 rounded-full bg-novaryx-rose/15 blur-3xl absolute -bottom-16 -left-16 pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col sm:flex-row items-center sm:items-start gap-7 sm:gap-9 text-center sm:text-left">
+          <!-- Cadre photo de Rym avec fallback gracieux si rym.jpg n'est pas encore ajouté -->
+          <div class="shrink-0 relative">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-novaryx-bordeaux via-novaryx-rose to-novaryx-champagne shadow-[0_12px_30px_rgba(107,33,56,0.45)]">
+              <div class="w-full h-full rounded-full overflow-hidden bg-[#1D1519] flex items-center justify-center relative">
+                <img
+                  id="founder-photo"
+                  src="rym.jpg"
+                  alt="Rym — Fondatrice de NOVARYX"
+                  class="w-full h-full object-cover"
+                  onerror="this.style.display='none'; document.getElementById('founder-fallback').style.display='flex';"
+                />
+                <div id="founder-fallback" style="display: none;" class="w-full h-full items-center justify-center bg-gradient-to-br from-novaryx-bordeaux/70 to-[#24191F] text-novaryx-champagne font-serif text-4xl font-semibold select-none">
+                  R
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Texte sincère de la fondatrice -->
+          <div class="space-y-3">
+            <span data-i18n="founder_kicker" class="text-[11px] uppercase tracking-[0.22em] text-novaryx-rose font-medium block">
+              Mot de la fondatrice
+            </span>
+            <h3 data-i18n="founder_title" class="font-serif text-2xl sm:text-3xl text-novaryx-champagne">
+              Rym — Fondatrice de NOVARYX
+            </h3>
+            <p data-i18n="founder_bio" class="text-sm sm:text-base text-[#DDD0D4] font-light leading-relaxed">
+              « L’idée de NOVARYX est née d’un ressenti très simple : ces journées où la tête sature, où l’épuisement s’installe, et où le simple fait de réfléchir au premier pas devient trop lourd. J’ai imaginé un deuxième cerveau capable de fonctionner comme une photocopie du mien : un système intelligent qui comprend ma façon de penser, prépare le terrain et structure l’essentiel à ma place quand je n’ai plus d’énergie, tout en me laissant le calme et le contrôle pour simplement valider. Je construis cet espace pas à pas pour que chacun puisse s’offrir ce souffle au quotidien. »
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 9. PIED DE PAGE (SANS FORMULAIRE E-MAIL — LIENS COMMUNAUTÉ)           -->
+  <!-- ===================================================================== -->
+  <footer id="communaute" class="border-t border-white/10 py-16 px-5 sm:px-8 bg-[#0A0809]">
+    <div class="max-w-4xl mx-auto text-center space-y-6">
+      <div class="inline-flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-novaryx-rose"></span>
+        <span class="font-semibold tracking-[0.22em] text-sm text-novaryx-champagne">NOVARYX</span>
+      </div>
+
+      <h3 data-i18n="footer_title" class="font-serif text-2xl sm:text-3xl text-novaryx-champagne">
+        Envie de voir la suite prendre vie ?
+      </h3>
+
+      <p data-i18n="footer_desc" class="text-sm text-novaryx-muted max-w-md mx-auto font-light leading-relaxed">
+        Retrouve les coulisses de construction, les nouvelles démonstrations et les prochaines étapes du lancement avec la communauté sur nos réseaux.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full glass-panel hover:border-novaryx-rose/50 text-xs sm:text-sm font-medium text-novaryx-champagne transition-all duration-300">
+          <!-- Icône SVG Instagram -->
+          <svg class="w-4 h-4 text-novaryx-rose" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          <span>Instagram • @novaryxflow</span>
+        </a>
+
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full glass-panel hover:border-novaryx-rose/50 text-xs sm:text-sm font-medium text-novaryx-champagne transition-all duration-300">
+          <!-- Icône SVG TikTok -->
+          <svg class="w-4 h-4 text-novaryx-champagne" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          </svg>
+          <span>TikTok • @novaryxflow</span>
+        </a>
+      </div>
+
+      <p data-i18n="footer_copy" class="pt-6 text-xs text-novaryx-muted/60">
+        NOVARYX — L’IA à hauteur d’humain • Aperçu de démonstration
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPTS : TRADUCTION FR/EN, INTERACTIONS & SCÈNES 3D (THREE.JS)       -->
+  <!-- ===================================================================== -->
+  <script>
+    // État global partagé pour la langue et les démonstrations
+    let currentLang = 'fr';
+    let currentTime = 'morning';
+    let currentFilterMode = 'light';
+    let currentPaletteKey = 'bordeaux';
+    let flowOrderedState = false;
+    let flowValidatedState = false;
+
+    // Dictionnaire complet Français / Anglais
+    const i18nData = {
+      fr: {
+        doc_title: 'NOVARYX — Ton deuxième cerveau, pensé à ton rythme',
+        nav_rhythm: 'Accueil & Rythme',
+        nav_flow: 'NOVARYX FLOW',
+        nav_filter: 'Le Filtre',
+        nav_space: 'Ton Univers',
+        nav_ai: "L'IA en douceur",
+        nav_bts: 'Coulisses',
+        hero_badge: 'NOVARYX • Aperçu & univers',
+        hero_title_1: 'Ton deuxième cerveau,',
+        hero_title_2: 'pensé à ton rythme.',
+        hero_sub: 'Une nouvelle façon de vivre l’IA au quotidien : plus douce, plus personnelle et sans page blanche. Un petit monde dans ton téléphone pour alléger ta tête, clarifier tes idées et avancer pas à pas.',
+        hero_cta: 'Explorer les démonstrations',
+        hero_hint: 'Prends ton temps • Défile doucement pour découvrir chaque facette',
+        d1_tag: 'Démonstration 01 • Présence',
+        d1_title: 'Un espace qui te connaît et t’accueille au bon moment.',
+        d1_desc: 'Loin d’une barre de recherche froide, ton deuxième cerveau s’adapte à l’heure de la journée et à ton énergie. Tu choisis le prénom ou le surnom avec lequel il s’adresse à toi, et tu profites d’un ton bienveillant qui allège la pression.',
+        d1_label_name: 'Teste avec ton prénom ou ton surnom :',
+        d1_placeholder_name: 'Entre un prénom...',
+        d1_label_time: 'Choisis le moment de la journée :',
+        d1_btn_morning: '☀️ Matin (08h15)',
+        d1_btn_afternoon: '🌤️ Après-midi (14h30)',
+        d1_btn_evening: '🌙 Soir (21h30)',
+        d1_phone_space: 'Ton espace • Nova',
+        d2_tag: 'Démonstration 02 • NOVARYX FLOW',
+        d2_title_1: 'Pose tes pensées en vrac.',
+        d2_title_2: 'Repars avec une base prête à valider.',
+        d2_desc: 'Quand la tête est pleine et que la fatigue s’installe, faire le premier pas devient difficile. <strong class="font-medium text-novaryx-champagne">NOVARYX FLOW</strong> trie, structure et prépare le terrain à ta place — toi, tu gardes le rôle léger : relire et valider.',
+        d2_before_label: '1. Ce que tu déposes (en vrac)',
+        d2_before_badge: 'Charge mentale',
+        d2_before_quote: '« J’ai trop de trucs à faire cette semaine, je dois réviser mon cours de droit, répondre à trois messages importants, préparer mes idées pour mon projet Instagram, et là je suis épuisée je ne sais même pas par où commencer… »',
+        d2_before_note: 'Aucune consigne compliquée à rédiger : tu poses simplement ce qui te pèse.',
+        d2_after_label: '2. Ce que NOVARYX FLOW prépare',
+        d2_step1_title: 'Plan léger en 3 étapes',
+        d2_step1_desc: '1. Répondre aux 3 messages (15 min) • 2. Relire 1 fiche de droit • 3. Noter 2 idées de posts sans pression.',
+        d2_step2_title: 'Brouillon de réponse prêt à relire',
+        d2_step2_desc: '« Bonjour, merci pour ton message. Je reviens vers toi demain matin avec tous les détails… »',
+        d2_step3_title: 'Micro-action immédiate (5 min)',
+        d2_step3_desc: 'Envoyer juste le premier message maintenant, puis souffler.',
+        d3_tag: 'Démonstration 03 • Dosage',
+        d3_title: 'Ni trop long, ni trop vague : exactement ce dont tu as besoin.',
+        d3_desc: 'Avec les outils classiques, on reçoit souvent un pavé interminable quand on est fatigué, ou une réponse trop floue quand on veut avancer. Ton filtre personnel ajuste la profondeur selon ton énergie du moment.',
+        d3_btn_light: '⚡ Léger & Direct',
+        d3_btn_deep: '🌿 Approfondi & Structuré',
+        d3_prompt_label: 'Sujet demandé',
+        d3_prompt_text: '« Préparer ma présentation orale de vendredi »',
+        d4_tag: 'Démonstration 04 • Personnalisation',
+        d4_title: 'Donne-lui un nom, un style et une personnalité.',
+        d4_desc: 'Parce qu’un outil du quotidien doit être agréable à ouvrir, tu façonnes ton deuxième cerveau pour qu’il te ressemble — et qu’il retienne ton profil sans avoir à tout réexpliquer.',
+        d4_label_name: '1. Nom de ton deuxième cerveau',
+        d4_label_palette: '2. Ambiance & palette visuelle',
+        pal_bordeaux_1: 'Bordeaux',
+        pal_bordeaux_2: '& Champagne',
+        pal_night_1: 'Nuit Étoilée',
+        pal_night_2: 'Calme & profond',
+        pal_aurora_1: 'Aurore Douce',
+        pal_aurora_2: 'Sauge & lumière',
+        d4_memory_note: '💡 <strong class="text-novaryx-champagne font-medium">Mémoire de profil :</strong> ton espace garde en tête ton domaine, tes préférences et ta façon de travailler pour t’éviter de tout répéter.',
+        d4_preview_kicker: 'Aperçu de ton cocon personnel',
+        d4_card1_k: 'Profil mémorisé',
+        d4_card1_v: 'Créative & organisée à son rythme',
+        d4_card2_k: 'Ton préféré',
+        d4_card2_v: 'Doux, clair, sans jargon',
+        d4_card3_k: 'Rôle',
+        d4_card3_v: 'Prépare • Tu valides',
+        ai_tag: 'Comprendre en douceur',
+        ai_title: 'L’IA au service de l’humain : comment ça fonctionne en coulisses ?',
+        ai_desc: 'On entend souvent parler de l’intelligence artificielle comme d’un monde complexe ou intimidant. Chez <strong class="text-novaryx-champagne font-medium">NOVARYX</strong>, nous la voyons comme un moteur utile en arrière-plan, qui devient simple et apaisant dès lors qu’il est mis à hauteur d’humain.',
+        ai_node1: '① Noyau IA générative',
+        ai_node2: '② Agent IA structuré',
+        ai_node3: '③ Filtre personnel NOVARYX',
+        ai_c1_title: 'L’IA générative',
+        ai_c1_sub: 'Le moteur créatif en arrière-plan',
+        ai_c1_body: 'Un modèle capable de comprendre le langage naturel, d’analyser des informations et de produire des idées ou des textes à la demande. Une base très riche, mais brute si l’on ne sait pas comment la guider.',
+        ai_c2_title: 'L’agent IA',
+        ai_c2_sub: 'Passer de la réponse à l’action',
+        ai_c2_body: 'Contrairement à un simple moteur de recherche, un agent IA enchaîne des étapes concrètes autour d’un objectif : trier tes notes, organiser un programme ou préparer un brouillon structuré pour te faire gagner du temps.',
+        ai_c3_title: 'Le filtre NOVARYX',
+        ai_c3_sub: 'Ton deuxième cerveau sur mesure',
+        ai_c3_body: 'La couche humaine qui adapte toute cette puissance à ton profil, ton rythme et ton énergie. Il prépare le terrain, dose les informations, et te laisse toujours le dernier mot pour valider.',
+        ai_quote: '« La technologie n’est pas là pour remplacer l’humain, mais pour lui libérer de l’espace mental. Quand l’outil s’adapte à toi — et non l’inverse — le quotidien devient plus léger. »',
+        phil_tag: 'Notre démarche',
+        phil_title: 'Simple, accessible et construit pas à pas.',
+        phil_desc: '<strong class="text-novaryx-champagne font-medium">NOVARYX</strong> est né d’une envie sincère : offrir à chacun un espace personnel apaisant et utile à petit prix, sans multiplier les abonnements complexes. Nous assemblons et façonnons le projet étape par étape en interne, et nous le ferons grandir avec vous au fil des partages et du déploiement.',
+        founder_kicker: 'Mot de la fondatrice',
+        founder_title: 'Rym — Fondatrice de NOVARYX',
+        founder_bio: '« L’idée de NOVARYX est née d’un ressenti très simple : ces journées où la tête sature, où l’épuisement s’installe, et où le simple fait de réfléchir au premier pas devient trop lourd. J’ai imaginé un deuxième cerveau capable de fonctionner comme une photocopie du mien : un système intelligent qui comprend ma façon de penser, prépare le terrain et structure l’essentiel à ma place quand je n’ai plus d’énergie, tout en me laissant le calme et le contrôle pour simplement valider. Je construis cet espace pas à pas pour que chacun puisse s’offrir ce souffle au quotidien. »',
+        footer_title: 'Envie de voir la suite prendre vie ?',
+        footer_desc: 'Retrouve les coulisses de construction, les nouvelles démonstrations et les prochaines étapes du lancement avec la communauté sur nos réseaux.',
+        footer_copy: 'NOVARYX — L’IA à hauteur d’humain • Aperçu de démonstration'
+      },
+      en: {
+        doc_title: 'NOVARYX — Your second brain, designed at your pace',
+        nav_rhythm: 'Welcome & Rhythm',
+        nav_flow: 'NOVARYX FLOW',
+        nav_filter: 'The Filter',
+        nav_space: 'Your Space',
+        nav_ai: 'Gentle AI',
+        nav_bts: 'Behind the Scenes',
+        hero_badge: 'NOVARYX • Preview & universe',
+        hero_title_1: 'Your second brain,',
+        hero_title_2: 'designed at your pace.',
+        hero_sub: 'A gentler, more personal way to experience AI every day — with zero blank-page pressure. A calm little world in your phone to lighten your mind, clarify your thoughts, and move forward step by step.',
+        hero_cta: 'Explore the demonstrations',
+        hero_hint: 'Take your time • Scroll gently to discover each facet',
+        d1_tag: 'Demonstration 01 • Presence',
+        d1_title: 'A space that knows you and welcomes you at the right moment.',
+        d1_desc: 'Far from a cold search bar, your second brain adapts to the time of day and your energy. You choose the name or nickname it calls you by, and enjoy a supportive tone that eases mental pressure.',
+        d1_label_name: 'Try it with your first name or nickname:',
+        d1_placeholder_name: 'Enter a name...',
+        d1_label_time: 'Choose the time of day:',
+        d1_btn_morning: '☀️ Morning (08:15 AM)',
+        d1_btn_afternoon: '🌤️ Afternoon (02:30 PM)',
+        d1_btn_evening: '🌙 Evening (09:30 PM)',
+        d1_phone_space: 'Your space • Nova',
+        d2_tag: 'Demonstration 02 • NOVARYX FLOW',
+        d2_title_1: 'Drop your scattered thoughts.',
+        d2_title_2: 'Leave with a clear draft ready to approve.',
+        d2_desc: 'When your mind is full and exhaustion sets in, taking the first step feels heavy. <strong class="font-medium text-novaryx-champagne">NOVARYX FLOW</strong> sorts, structures, and prepares the groundwork for you — while you keep the lightest role: reviewing and approving.',
+        d2_before_label: '1. What you drop in (unfiltered)',
+        d2_before_badge: 'Mental load',
+        d2_before_quote: '“I have way too much to do this week — study for my law exam, reply to three important messages, plan ideas for my Instagram project, and right now I’m exhausted and don’t even know where to start…”',
+        d2_before_note: 'No complex prompts to write: simply share whatever is weighing on your mind.',
+        d2_after_label: '2. What NOVARYX FLOW prepares',
+        d2_step1_title: 'Light 3-step plan',
+        d2_step1_desc: '1. Reply to the 3 messages (15 min) • 2. Review 1 law summary sheet • 3. Jot down 2 post ideas with zero pressure.',
+        d2_step2_title: 'Reply draft ready to review',
+        d2_step2_desc: '“Hi, thank you for reaching out. I’ll get back to you tomorrow morning with all the details…”',
+        d2_step3_title: 'Immediate micro-action (5 min)',
+        d2_step3_desc: 'Send just the first message right now, then take a breather.',
+        d3_tag: 'Demonstration 03 • Calibration',
+        d3_title: 'Neither too long nor too vague: just what you need.',
+        d3_desc: 'With traditional tools, you often get an endless wall of text when you are tired, or an overly vague answer when you want to move forward. Your personal filter adjusts the depth to match your energy.',
+        d3_btn_light: '⚡ Light & Direct',
+        d3_btn_deep: '🌿 In-Depth & Structured',
+        d3_prompt_label: 'Requested topic',
+        d3_prompt_text: '“Prepare my oral presentation for Friday”',
+        d4_tag: 'Demonstration 04 • Personalization',
+        d4_title: 'Give it a name, a style, and a personality.',
+        d4_desc: 'Because an everyday companion should feel comforting to open, you shape your second brain to reflect you — remembering your profile so you never have to repeat yourself.',
+        d4_label_name: '1. Name your second brain',
+        d4_label_palette: '2. Mood & visual palette',
+        pal_bordeaux_1: 'Burgundy',
+        pal_bordeaux_2: '& Champagne',
+        pal_night_1: 'Starry Night',
+        pal_night_2: 'Calm & deep',
+        pal_aurora_1: 'Soft Aurora',
+        pal_aurora_2: 'Sage & light',
+        d4_memory_note: '💡 <strong class="text-novaryx-champagne font-medium">Profile memory:</strong> your space remembers your field, your preferences, and how you work so you never have to explain from scratch.',
+        d4_preview_kicker: 'Preview of your personal cocoon',
+        d4_card1_k: 'Saved profile',
+        d4_card1_v: 'Creative & organized at her own pace',
+        d4_card2_k: 'Preferred tone',
+        d4_card2_v: 'Gentle, clear, jargon-free',
+        d4_card3_k: 'Role',
+        d4_card3_v: 'Prepares • You approve',
+        ai_tag: 'Understanding gently',
+        ai_title: 'AI at the service of humans: how does it work behind the scenes?',
+        ai_desc: 'Artificial intelligence is often portrayed as complex or intimidating. At <strong class="text-novaryx-champagne font-medium">NOVARYX</strong>, we see it as a helpful engine in the background that becomes simple and calming once designed around humans.',
+        ai_node1: '① Generative AI Core',
+        ai_node2: '② Structured AI Agent',
+        ai_node3: '③ NOVARYX Personal Filter',
+        ai_c1_title: 'Generative AI',
+        ai_c1_sub: 'The creative engine in the background',
+        ai_c1_body: 'A model able to understand natural language, analyze information, and generate ideas or drafts on demand. A rich foundation, yet raw if you do not know how to guide it.',
+        ai_c2_title: 'The AI Agent',
+        ai_c2_sub: 'Moving from answers to action',
+        ai_c2_body: 'Unlike a simple search engine, an AI agent connects concrete steps toward a goal: sorting your notes, organizing a schedule, or preparing a structured draft to save you time.',
+        ai_c3_title: 'The NOVARYX Filter',
+        ai_c3_sub: 'Your tailored second brain',
+        ai_c3_body: 'The human layer adapting all that capability to your profile, rhythm, and energy. It prepares the groundwork, calibrates detail, and always leaves the final approval to you.',
+        ai_quote: '“Technology is not here to replace humans, but to free up mental space. When the tool adapts to you — not the other way around — everyday life feels lighter.”',
+        phil_tag: 'Our approach',
+        phil_title: 'Simple, accessible, and built step by step.',
+        phil_desc: '<strong class="text-novaryx-champagne font-medium">NOVARYX</strong> grew from a sincere wish: offering everyone a calming, helpful personal space at an accessible price, without juggling expensive subscriptions. We are crafting it step by step internally and will grow it alongside you as we roll out.',
+        founder_kicker: 'Note from the founder',
+        founder_title: 'Rym — Founder of NOVARYX',
+        founder_bio: '“NOVARYX was born from a simple feeling: those days when your mind is overloaded, exhaustion sets in, and even taking the first step feels too heavy. I imagined a second brain designed like a copy of my own—an intelligent filter that understands how I think, prepares the groundwork, and structures what matters when I’m out of energy, while leaving me the calm and control to simply review and approve. I am building this space step by step so anyone can find that breathing room in their daily life.”',
+        footer_title: 'Want to watch the next chapters come to life?',
+        footer_desc: 'Follow our behind-the-scenes progress, new demonstrations, and launch milestones with the community on our channels.',
+        footer_copy: 'NOVARYX — Human-paced AI • Interactive Preview'
+      }
+    };
+
+    // 1. RÉVÉLATION LENTE AU DÉFILEMENT (INTERSECTION OBSERVER)
+    function initScrollReveal() {
+      const elements = document.querySelectorAll('.reveal-slow');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    // 2. DÉMO 1 : ACCUEIL SELON LE MOMENT DE LA JOURNÉE & LE PRÉNOM
+    let refreshGreetingUI = () => {};
+    function initTimeGreetingDemo() {
+      const nicknameInput = document.getElementById('user-nickname');
+      const timeButtons = document.querySelectorAll('.time-btn');
+      const greetingContent = document.getElementById('greeting-content');
+      const greetingTitle = document.getElementById('greeting-title');
+      const greetingBody = document.getElementById('greeting-body');
+      const greetingPills = document.getElementById('greeting-pills');
+      const phoneClock = document.getElementById('phone-clock');
+      const phoneMoodBadge = document.getElementById('phone-mood-badge');
+      const phoneCard = document.getElementById('phone-card-1');
+
+      const timeTemplates = {
+        fr: {
+          morning: {
+            clock: '08:15',
+            mood: 'Élan doux',
+            bg: 'linear-gradient(155deg, rgba(107, 33, 56, 0.35) 0%, rgba(22, 17, 20, 0.88) 100%)',
+            title: (name) => `Bonjour ${name}, belle journée à toi.`,
+            body: 'On commence en douceur : si tu veux, je te prépare tes 3 priorités du jour ou on y va étape par étape. La moindre question, je suis là.',
+            pills: ['✨ Planifier ma journée en 3 points', '☕ Petit coup de boost calme']
+          },
+          afternoon: {
+            clock: '14:30',
+            mood: 'Clarté & focus',
+            bg: 'linear-gradient(155deg, rgba(145, 92, 68, 0.28) 0%, rgba(20, 17, 20, 0.9) 100%)',
+            title: (name) => `Bon après-midi ${name}, on garde le cap sans pression.`,
+            body: 'Si ton esprit commence à s’éparpiller, dépose ce que tu as en tête ici. Je trie le plus urgent et on garde le reste au calme pour plus tard.',
+            pills: ['🌿 Trier mes idées en vrac', '⚡ Résumer ma tâche en cours']
+          },
+          evening: {
+            clock: '21:30',
+            mood: 'Apaisement',
+            bg: 'linear-gradient(155deg, rgba(46, 33, 68, 0.36) 0%, rgba(16, 13, 18, 0.92) 100%)',
+            title: (name) => `Ta journée a été longue, ${name}.`,
+            body: 'Ne garde pas tout dans ta tête ce soir. Pose ici ce qui te trotte encore à l’esprit : je le mets au clair pour demain, et toi tu peux souffler.',
+            pills: ['🌙 Déposer mes pensées pour demain', '🤍 Clôturer ma journée en douceur']
+          }
+        },
+        en: {
+          morning: {
+            clock: '08:15 AM',
+            mood: 'Gentle boost',
+            bg: 'linear-gradient(155deg, rgba(107, 33, 56, 0.35) 0%, rgba(22, 17, 20, 0.88) 100%)',
+            title: (name) => `Good morning ${name}, wishing you a lovely day.`,
+            body: 'Let’s start gently: if you’d like, I can lay out your top 3 priorities for today or take things one step at a time. Whatever you need, I’m right here.',
+            pills: ['✨ Plan my day in 3 points', '☕ Calm morning boost']
+          },
+          afternoon: {
+            clock: '02:30 PM',
+            mood: 'Clarity & focus',
+            bg: 'linear-gradient(155deg, rgba(145, 92, 68, 0.28) 0%, rgba(20, 17, 20, 0.9) 100%)',
+            title: (name) => `Good afternoon ${name}, steady pace with zero pressure.`,
+            body: 'If your thoughts are starting to scatter, drop whatever is on your mind here. I’ll sort out what matters most and keep the rest calm for later.',
+            pills: ['🌿 Sort my scattered ideas', '⚡ Summarize my current task']
+          },
+          evening: {
+            clock: '09:30 PM',
+            mood: 'Unwinding',
+            bg: 'linear-gradient(155deg, rgba(46, 33, 68, 0.36) 0%, rgba(16, 13, 18, 0.92) 100%)',
+            title: (name) => `Today has been a long day, ${name}.`,
+            body: 'Don’t carry everything in your head tonight. Leave whatever is still on your mind right here: I’ll organize it for tomorrow so you can rest.',
+            pills: ['🌙 Park my thoughts for tomorrow', '🤍 Close the day gently']
+          }
+        }
+      };
+
+      function updateGreeting(animate = true) {
+        const rawName = nicknameInput.value.trim();
+        const fallbackName = currentLang === 'fr' ? 'toi' : 'friend';
+        const displayName = rawName.length > 0 ? rawName : fallbackName;
+        const data = timeTemplates[currentLang][currentTime];
+
+        if (animate) greetingContent.classList.add('updating');
+
+        setTimeout(() => {
+          phoneClock.textContent = data.clock;
+          phoneMoodBadge.textContent = data.mood;
+          phoneCard.style.background = data.bg;
+          greetingTitle.textContent = data.title(displayName);
+          greetingBody.textContent = data.body;
+
+          greetingPills.innerHTML = data.pills
+            .map((pill) => `<span class="px-3.5 py-2 rounded-2xl bg-white/5 border border-white/10 text-xs text-novaryx-champagne/90">${pill}</span>`)
+            .join('');
+
+          greetingContent.classList.remove('updating');
+        }, animate ? 180 : 0);
+      }
+
+      refreshGreetingUI = () => updateGreeting(false);
+
+      timeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentTime = btn.dataset.time;
+          timeButtons.forEach((b) => {
+            b.className = 'time-btn px-4 py-2.5 rounded-2xl text-xs font-medium transition-all duration-300 bg-white/5 text-novaryx-muted hover:text-novaryx-champagne border border-white/10';
+          });
+          btn.className = 'time-btn px-4 py-2.5 rounded-2xl text-xs font-medium transition-all duration-300 bg-novaryx-bordeaux text-novaryx-champagne border border-novaryx-rose/40 shadow-lg';
+          updateGreeting(true);
+        });
+      });
+
+      nicknameInput.addEventListener('input', () => updateGreeting(false));
+    }
+
+    // 3. DÉMO 3 : FILTRE LÉGER VS APPROFONDI
+    let refreshFilterUI = () => {};
+    function initFilterDemo() {
+      const lightBtn = document.getElementById('mode-light-btn');
+      const deepBtn = document.getElementById('mode-deep-btn');
+      const responseBox = document.getElementById('filter-response-box');
+      const modeTag = document.getElementById('filter-mode-tag');
+
+      const views = {
+        fr: {
+          light: {
+            tag: 'Lisible en 10 sec',
+            html: `
+              <p class="text-novaryx-champagne font-normal">Voici l’essentiel sans blabla pour aujourd’hui :</p>
+              <ul class="space-y-2">
+                <li class="flex items-start gap-2.5"><span class="text-novaryx-rose">•</span><span><strong>Accroche (30 sec) :</strong> Commence par le problème concret que tu résous.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-novaryx-rose">•</span><span><strong>Cœur (3 min) :</strong> Présente uniquement 3 idées fortes, une par diapositive.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-novaryx-rose">•</span><span><strong>Fin (30 sec) :</strong> Termine par une phrase simple sur la prochaine étape.</span></li>
+              </ul>
+            `
+          },
+          deep: {
+            tag: 'Structure détaillée',
+            html: `
+              <p class="text-novaryx-champagne font-normal">Plan complet adapté à ta manière de présenter :</p>
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <strong class="text-novaryx-champagne">1. Introduction narrative (0:00 – 0:45)</strong>
+                  <p class="text-[#C8B9BE] mt-1">Pose une question simple à ton auditoire pour capter l’attention dès la première phrase, puis annonce ton fil conducteur en 3 temps.</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <strong class="text-novaryx-champagne">2. Développement structuré (0:45 – 3:45)</strong>
+                  <p class="text-[#C8B9BE] mt-1">Pour chaque point : énonce l’idée clé, illustre avec un exemple vécu court, puis fais une transition fluide vers la suite.</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <strong class="text-novaryx-champagne">3. Conclusion mémorable (3:45 – 4:30)</strong>
+                  <p class="text-[#C8B9BE] mt-1">Résume ton message en une phrase claire et ouvre sur une action concrète ou une question ouverte.</p>
+                </div>
+              </div>
+            `
+          }
+        },
+        en: {
+          light: {
+            tag: '10-sec read',
+            html: `
+              <p class="text-novaryx-champagne font-normal">Here is the essential outline without fluff:</p>
+              <ul class="space-y-2">
+                <li class="flex items-start gap-2.5"><span class="text-novaryx-rose">•</span><span><strong>Hook (30 sec):</strong> Open with the real-world problem you are solving.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-novaryx-rose">•</span><span><strong>Core (3 min):</strong> Share just 3 clear points, one per slide.</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-novaryx-rose">•</span><span><strong>Closing (30 sec):</strong> End with one simple sentence on the next step.</span></li>
+              </ul>
+            `
+          },
+          deep: {
+            tag: 'Structured outline',
+            html: `
+              <p class="text-novaryx-champagne font-normal">Complete plan tailored to your presenting style:</p>
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <strong class="text-novaryx-champagne">1. Narrative Opening (0:00 – 0:45)</strong>
+                  <p class="text-[#C8B9BE] mt-1">Ask a relatable question to capture attention right away, then introduce your 3-part roadmap.</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <strong class="text-novaryx-champagne">2. Structured Walkthrough (0:45 – 3:45)</strong>
+                  <p class="text-[#C8B9BE] mt-1">For each point: state the core insight, illustrate with a brief real-life example, and transition smoothly.</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+                  <strong class="text-novaryx-champagne">3. Memorable Closing (3:45 – 4:30)</strong>
+                  <p class="text-[#C8B9BE] mt-1">Summarize your message in one clear takeaway and invite a concrete next step or question.</p>
+                </div>
+              </div>
+            `
+          }
+        }
+      };
+
+      function switchFilter(mode, animate = true) {
+        currentFilterMode = mode;
+        if (animate) responseBox.classList.add('updating');
+        setTimeout(() => {
+          modeTag.textContent = views[currentLang][mode].tag;
+          responseBox.innerHTML = views[currentLang][mode].html;
+          responseBox.classList.remove('updating');
+        }, animate ? 180 : 0);
+
+        if (mode === 'light') {
+          lightBtn.className = 'px-5 py-2.5 rounded-full text-xs font-medium bg-novaryx-champagne text-[#161013] transition-all duration-300';
+          deepBtn.className = 'px-5 py-2.5 rounded-full text-xs font-medium text-novaryx-muted hover:text-novaryx-champagne transition-all duration-300';
+        } else {
+          deepBtn.className = 'px-5 py-2.5 rounded-full text-xs font-medium bg-novaryx-champagne text-[#161013] transition-all duration-300';
+          lightBtn.className = 'px-5 py-2.5 rounded-full text-xs font-medium text-novaryx-muted hover:text-novaryx-champagne transition-all duration-300';
+        }
+      }
+
+      refreshFilterUI = () => switchFilter(currentFilterMode, false);
+
+      lightBtn.addEventListener('click', () => switchFilter('light', true));
+      deepBtn.addEventListener('click', () => switchFilter('deep', true));
+    }
+
+    // 4. SCÈNES 3D EN THREE.JS (LÉGÈRES, FLUIDES ET SYMBOLIQUES)
+    let customSphereMaterial = null;
+    let customRingMaterial = null;
+    let refreshFlowUI = () => {};
+    let refreshCustomSpaceUI = () => {};
+
+    function createRenderer(container) {
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      container.appendChild(renderer.domElement);
+      return renderer;
+    }
+
+    // Scène 3D #1 : Hero (Sphère-prisme lumineuse qui respire et suit doucement la souris)
+    function initHero3D() {
+      const container = document.getElementById('hero-3d');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.z = 6.5;
+
+      const renderer = createRenderer(container);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      // Noyau géométrique facetté (prisme doux)
+      const coreGeo = new THREE.IcosahedronGeometry(1.55, 1);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: 0x6B2138,
+        emissive: 0x3A101E,
+        roughness: 0.25,
+        metalness: 0.65,
+        flatShading: true
+      });
+      const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+      group.add(coreMesh);
+
+      // Enveloppe filaire champagne translucide
+      const wireGeo = new THREE.IcosahedronGeometry(1.92, 1);
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: 0xEFE2D3,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.18
+      });
+      const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+      group.add(wireMesh);
+
+      // Anneau orbital lent
+      const ringGeo = new THREE.TorusGeometry(2.55, 0.015, 16, 100);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0xC98A9B,
+        transparent: true,
+        opacity: 0.35
+      });
+      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+      ringMesh.rotation.x = Math.PI / 2.6;
+      ringMesh.rotation.y = 0.25;
+      group.add(ringMesh);
+
+      // Particules flottantes apaisantes
+      const particleCount = 70;
+      const posArray = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount * 3; i++) {
+        posArray[i] = (Math.random() - 0.5) * 9;
+      }
+      const particlesGeo = new THREE.BufferGeometry();
+      particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+      const particlesMat = new THREE.PointsMaterial({
+        size: 0.035,
+        color: 0xEFE2D3,
+        transparent: true,
+        opacity: 0.55
+      });
+      const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+      scene.add(particlesMesh);
+
+      // Lumières
+      const light1 = new THREE.PointLight(0xEFE2D3, 1.8, 20);
+      light1.position.set(3, 3, 4);
+      scene.add(light1);
+
+      const light2 = new THREE.PointLight(0xC98A9B, 1.5, 20);
+      light2.position.set(-4, -2, 3);
+      scene.add(light2);
+
+      let targetX = 0;
+      let targetY = 0;
+      window.addEventListener('mousemove', (e) => {
+        targetX = (e.clientX / window.innerWidth - 0.5) * 0.6;
+        targetY = (e.clientY / window.innerHeight - 0.5) * 0.6;
+      });
+
+      window.addEventListener('resize', () => {
+        if (!container.clientWidth) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        coreMesh.rotation.y = t * 0.18;
+        coreMesh.rotation.x = Math.sin(t * 0.25) * 0.2;
+        wireMesh.rotation.y = -t * 0.12;
+        wireMesh.rotation.z = t * 0.08;
+        ringMesh.rotation.z = t * 0.15;
+
+        const breathe = 1 + Math.sin(t * 1.1) * 0.04;
+        group.scale.set(breathe, breathe, breathe);
+
+        group.rotation.y += (targetX - group.rotation.y) * 0.03;
+        group.rotation.x += (targetY - group.rotation.x) * 0.03;
+        particlesMesh.rotation.y = t * 0.03;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // Scène 3D #2 : NOVARYX FLOW (Blocs dispersés en vrac -> Ligne fluide ordonnée)
+    function initFlow3D() {
+      const container = document.getElementById('flow-3d');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.z = 7;
+
+      const renderer = createRenderer(container);
+
+      const light = new THREE.DirectionalLight(0xEFE2D3, 1.5);
+      light.position.set(2, 4, 5);
+      scene.add(light);
+      scene.add(new THREE.AmbientLight(0x6B2138, 0.9));
+
+      const blocks = [];
+      const count = 14;
+      const boxGeo = new THREE.BoxGeometry(0.42, 0.42, 0.42);
+
+      for (let i = 0; i < count; i++) {
+        const mat = new THREE.MeshStandardMaterial({
+          color: i % 2 === 0 ? 0xC98A9B : 0xEFE2D3,
+          roughness: 0.3,
+          metalness: 0.4
+        });
+        const mesh = new THREE.Mesh(boxGeo, mat);
+
+        // Position dispersée (vrac)
+        const chaosPos = new THREE.Vector3(
+          (Math.random() - 0.5) * 7.5,
+          (Math.random() - 0.5) * 2.6,
+          (Math.random() - 0.5) * 2.5
+        );
+
+        // Position alignée (clarté)
+        const orderedPos = new THREE.Vector3(
+          (i - (count - 1) / 2) * 0.62,
+          Math.sin(i * 0.45) * 0.22,
+          0
+        );
+
+        mesh.position.copy(chaosPos);
+        scene.add(mesh);
+        blocks.push({
+          mesh,
+          chaosPos,
+          orderedPos,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      window.addEventListener('resize', () => {
+        if (!container.clientWidth) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+
+        blocks.forEach((b, idx) => {
+          const target = flowOrderedState
+            ? new THREE.Vector3(b.orderedPos.x, Math.sin(t * 1.8 + idx * 0.4) * 0.18, 0)
+            : new THREE.Vector3(
+                b.chaosPos.x + Math.sin(t * 0.7 + b.phase) * 0.25,
+                b.chaosPos.y + Math.cos(t * 0.6 + b.phase) * 0.25,
+                b.chaosPos.z
+              );
+
+          b.mesh.position.lerp(target, 0.045);
+
+          if (flowOrderedState) {
+            b.mesh.rotation.x += (0 - b.mesh.rotation.x) * 0.06;
+            b.mesh.rotation.y += (0 - b.mesh.rotation.y) * 0.06;
+          } else {
+            b.mesh.rotation.x += 0.01;
+            b.mesh.rotation.y += 0.012;
+          }
+        });
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      // Contrôle du bouton "Activer NOVARYX FLOW"
+      const toggleBtn = document.getElementById('toggle-flow-btn');
+      const label = document.getElementById('flow-3d-label');
+      const dot = document.getElementById('flow-3d-dot');
+      const clarityCard = document.getElementById('clarity-card');
+      const statusBadge = document.getElementById('flow-status-badge');
+      const validateBtn = document.getElementById('validate-flow-btn');
+
+      function syncFlowText() {
+        const isFr = currentLang === 'fr';
+        if (flowOrderedState) {
+          toggleBtn.textContent = isFr ? '↺ Revenir à l’état en vrac' : '↺ Return to scattered state';
+          label.textContent = isFr
+            ? 'NOVARYX FLOW actif : Idées triées et alignées avec clarté'
+            : 'NOVARYX FLOW active: Thoughts sorted and aligned with clarity';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]';
+          clarityCard.classList.remove('opacity-75');
+          clarityCard.classList.add('border-novaryx-rose/40');
+          statusBadge.textContent = isFr ? 'Prêt à valider ✓' : 'Ready to approve ✓';
+        } else {
+          toggleBtn.textContent = isFr
+            ? '✨ Activer NOVARYX FLOW (Trier & Structurer)'
+            : '✨ Activate NOVARYX FLOW (Sort & Structure)';
+          label.textContent = isFr
+            ? 'État actuel : Pensées dispersées en apesanteur'
+            : 'Current state: Scattered thoughts floating freely';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-novaryx-rose';
+          clarityCard.classList.add('opacity-75');
+          clarityCard.classList.remove('border-novaryx-rose/40');
+          statusBadge.textContent = isFr ? 'Clique sur « Activer » au-dessus' : 'Click “Activate” above';
+        }
+
+        if (flowValidatedState) {
+          validateBtn.textContent = isFr ? 'Validé avec sérénité ✓' : 'Approved calmly ✓';
+        } else {
+          validateBtn.textContent = isFr ? 'Valider ✓' : 'Approve ✓';
+        }
+      }
+
+      refreshFlowUI = syncFlowText;
+
+      toggleBtn.addEventListener('click', () => {
+        flowOrderedState = !flowOrderedState;
+        syncFlowText();
+      });
+
+      validateBtn.addEventListener('click', () => {
+        flowValidatedState = true;
+        validateBtn.classList.add('bg-emerald-300', 'text-emerald-950');
+        syncFlowText();
+      });
+    }
+
+    // Scène 3D #3 : Démo 4 — Cocon personnalisable (nom & couleurs)
+    function initCustomSpace3D() {
+      const container = document.getElementById('custom-3d');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.z = 5.2;
+
+      const renderer = createRenderer(container);
+
+      const light1 = new THREE.PointLight(0xFFFFFF, 1.6, 20);
+      light1.position.set(3, 3, 4);
+      scene.add(light1);
+      scene.add(new THREE.AmbientLight(0xFFFFFF, 0.45));
+
+      const geo = new THREE.OctahedronGeometry(1.25, 2);
+      customSphereMaterial = new THREE.MeshStandardMaterial({
+        color: 0xC98A9B,
+        emissive: 0x3D1220,
+        roughness: 0.25,
+        metalness: 0.55
+      });
+      const sphere = new THREE.Mesh(geo, customSphereMaterial);
+      scene.add(sphere);
+
+      const ringGeo = new THREE.TorusGeometry(1.85, 0.025, 16, 80);
+      customRingMaterial = new THREE.MeshBasicMaterial({
+        color: 0xEFE2D3,
+        transparent: true,
+        opacity: 0.55
+      });
+      const ring = new THREE.Mesh(ringGeo, customRingMaterial);
+      ring.rotation.x = 1.1;
+      scene.add(ring);
+
+      window.addEventListener('resize', () => {
+        if (!container.clientWidth) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+        sphere.rotation.y = t * 0.35;
+        sphere.rotation.x = Math.sin(t * 0.4) * 0.25;
+        ring.rotation.z = -t * 0.25;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      // Gestion de la personnalisation (nom & palettes)
+      const brainInput = document.getElementById('brain-name-input');
+      const previewTitle = document.getElementById('preview-brain-title');
+      const presetBtns = document.querySelectorAll('.brain-preset');
+      const themeBtns = document.querySelectorAll('.theme-btn');
+      const previewBox = document.getElementById('custom-space-preview');
+      const paletteTag = document.getElementById('preview-palette-tag');
+
+      const palettes = {
+        bordeaux: {
+          label: { fr: 'Bordeaux & Champagne', en: 'Burgundy & Champagne' },
+          bg: 'linear-gradient(145deg, rgba(107, 33, 56, 0.35), rgba(16, 13, 15, 0.9))',
+          color: 0xC98A9B,
+          emissive: 0x3D1220,
+          ring: 0xEFE2D3
+        },
+        night: {
+          label: { fr: 'Nuit Étoilée', en: 'Starry Night' },
+          bg: 'linear-gradient(145deg, rgba(30, 58, 95, 0.38), rgba(12, 15, 22, 0.92))',
+          color: 0x7FB5D5,
+          emissive: 0x132742,
+          ring: 0xD8ECF8
+        },
+        aurora: {
+          label: { fr: 'Aurore Douce', en: 'Soft Aurora' },
+          bg: 'linear-gradient(145deg, rgba(59, 94, 77, 0.35), rgba(13, 18, 16, 0.92))',
+          color: 0x9AC2AE,
+          emissive: 0x1B3327,
+          ring: 0xE6DFC5
+        }
+      };
+
+      function updateBrainName(val) {
+        const clean = val.trim() || 'Nova';
+        previewTitle.textContent = currentLang === 'fr' ? `Espace ${clean}` : `${clean} Space`;
+      }
+
+      function applyPalette(key) {
+        currentPaletteKey = key;
+        const p = palettes[key];
+        if (!p) return;
+        previewBox.style.background = p.bg;
+        paletteTag.textContent = p.label[currentLang];
+        if (customSphereMaterial) {
+          customSphereMaterial.color.setHex(p.color);
+          customSphereMaterial.emissive.setHex(p.emissive);
+        }
+        if (customRingMaterial) {
+          customRingMaterial.color.setHex(p.ring);
+        }
+      }
+
+      refreshCustomSpaceUI = () => {
+        updateBrainName(brainInput.value);
+        applyPalette(currentPaletteKey);
+      };
+
+      brainInput.addEventListener('input', (e) => updateBrainName(e.target.value));
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          brainInput.value = btn.dataset.brain;
+          updateBrainName(btn.dataset.brain);
+        });
+      });
+
+      themeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyPalette(btn.dataset.theme);
+        });
+      });
+    }
+
+    // Scène 3D #4 : Pédagogie IA (Noyau IA -> Fil Agent -> Prisme NOVARYX)
+    function initPedagogy3D() {
+      const container = document.getElementById('pedagogy-3d');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.z = 6.8;
+
+      const renderer = createRenderer(container);
+
+      const light = new THREE.PointLight(0xEFE2D3, 1.8, 25);
+      light.position.set(0, 3, 5);
+      scene.add(light);
+      scene.add(new THREE.AmbientLight(0xC98A9B, 0.6));
+
+      // 1. Noyau IA générative (Gauche)
+      const node1 = new THREE.Mesh(
+        new THREE.SphereGeometry(0.65, 24, 24),
+        new THREE.MeshStandardMaterial({ color: 0x8F7E84, roughness: 0.4, metalness: 0.5 })
+      );
+      node1.position.x = -2.6;
+      scene.add(node1);
+
+      // 2. Agent IA (Centre : anneaux articulés)
+      const node2 = new THREE.Mesh(
+        new THREE.TorusKnotGeometry(0.52, 0.14, 64, 12),
+        new THREE.MeshStandardMaterial({ color: 0xC98A9B, roughness: 0.3, metalness: 0.6 })
+      );
+      node2.position.x = 0;
+      scene.add(node2);
+
+      // 3. Filtre NOVARYX (Droite : cristal lumineux champagne)
+      const node3 = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.78, 0),
+        new THREE.MeshStandardMaterial({ color: 0xEFE2D3, emissive: 0x5C1D31, roughness: 0.2, metalness: 0.7 })
+      );
+      node3.position.x = 2.6;
+      scene.add(node3);
+
+      // Ligne lumineuse qui relie les 3 étapes
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(-2.6, 0, 0),
+        new THREE.Vector3(0, 0, 0),
+        new THREE.Vector3(2.6, 0, 0)
+      ]);
+      const lineMat = new THREE.LineBasicMaterial({ color: 0xEFE2D3, transparent: true, opacity: 0.35 });
+      scene.add(new THREE.Line(lineGeo, lineMat));
+
+      window.addEventListener('resize', () => {
+        if (!container.clientWidth) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+        node1.rotation.y = t * 0.4;
+        node2.rotation.x = t * 0.5;
+        node2.rotation.y = t * 0.35;
+        node3.rotation.y = -t * 0.45;
+        node3.position.y = Math.sin(t * 1.4) * 0.12;
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // 5. SÉLECTEUR DE LANGUE FR / EN SANS RECHARGEMENT
+    function initLanguageSwitcher() {
+      const frBtn = document.getElementById('lang-fr-btn');
+      const enBtn = document.getElementById('lang-en-btn');
+
+      function setLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        const dict = i18nData[lang];
+        if (!dict) return;
+
+        document.title = dict.doc_title;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key] !== undefined) {
+            el.setAttribute('placeholder', dict[key]);
+          }
+        });
+
+        if (lang === 'fr') {
+          frBtn.className = 'px-2.5 py-1 rounded-full font-medium bg-novaryx-champagne text-[#161013] transition-all duration-300';
+          enBtn.className = 'px-2.5 py-1 rounded-full font-medium text-novaryx-muted hover:text-novaryx-champagne transition-all duration-300';
+        } else {
+          enBtn.className = 'px-2.5 py-1 rounded-full font-medium bg-novaryx-champagne text-[#161013] transition-all duration-300';
+          frBtn.className = 'px-2.5 py-1 rounded-full font-medium text-novaryx-muted hover:text-novaryx-champagne transition-all duration-300';
+        }
+
+        // Synchroniser toutes les démonstrations interactives avec la langue choisie
+        refreshGreetingUI();
+        refreshFlowUI();
+        refreshFilterUI();
+        refreshCustomSpaceUI();
+      }
+
+      frBtn.addEventListener('click', () => setLanguage('fr'));
+      enBtn.addEventListener('click', () => setLanguage('en'));
+    }
+
+    // Initialisation globale après chargement complet de la fenêtre
+    window.onload = function () {
+      initScrollReveal();
+      initTimeGreetingDemo();
+      initFilterDemo();
+      initHero3D();
+      initFlow3D();
+      initCustomSpace3D();
+      initPedagogy3D();
+      initLanguageSwitcher();
+    };
+  </script>
+</body>
+</html>
